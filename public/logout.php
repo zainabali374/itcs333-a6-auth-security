@@ -1,19 +1,11 @@
 <?php
 declare(strict_types=1);
-require __DIR__ . '/../src/csrf.php';
-start_secure_session();
-
+// ITCS333 A6 reference solution — logout.
+session_start();
 $_SESSION = [];
 if (ini_get('session.use_cookies')) {
     $p = session_get_cookie_params();
-    setcookie(session_name(), '', [
-        'expires'  => time() - 42000,
-        'path'     => $p['path'],
-        'domain'   => $p['domain'],
-        'secure'   => $p['secure'],
-        'httponly' => $p['httponly'],
-        'samesite' => $p['samesite'] ?: 'Lax',
-    ]);
+    setcookie(session_name(), '', time() - 42000, $p['path'], $p['domain'], $p['secure'], $p['httponly']);
 }
 session_destroy();
 header('Location: login.php', true, 302);
