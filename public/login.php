@@ -10,21 +10,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim((string)($_POST['username'] ?? ''));
     $password = (string)($_POST['password'] ?? '');
 
-    $user = find_user($username);
-    // Verify against a dummy hash when user is missing to keep timing similar.
+    $user = user_find($username);
     $hash = $user['password_hash'] ?? password_hash('dummy-password', PASSWORD_DEFAULT);
     $ok = password_verify($password, $hash) && $user !== null;
 
     if ($ok) {
-        session_regenerate_id(true);               // prevent session fixation
+        session_regenerate_id(true);
         $_SESSION['user_id']  = (int)$user['id'];
         $_SESSION['username'] = $user['username'];
-        unset($_SESSION['csrf_token']);            // fresh token for the new session
+        unset($_SESSION['csrf_token']);
         header('Location: dashboard.php', true, 302);
         exit;
     }
     http_response_code(401);
-    $error = 'Invalid username or password.';      // generic message
+    $error = 'Invalid username or password.';
 }
 ?>
 <!doctype html>
