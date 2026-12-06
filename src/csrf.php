@@ -1,9 +1,8 @@
 <?php
 declare(strict_types=1);
 
-/** Start a hardened session (idempotent). */
 function start_secure_session(): void
-{
+{ 
     if (session_status() === PHP_SESSION_ACTIVE) {
         return;
     }
@@ -13,14 +12,13 @@ function start_secure_session(): void
     session_set_cookie_params([
         'lifetime' => 0,
         'path'     => '/',
-        'secure'   => $https,   // Secure flag only when served over HTTPS
-        'httponly' => true,     // JS cannot read the cookie
-        'samesite' => 'Lax',    // mitigates cross-site POSTs
+        'secure'   => $https,   
+        'httponly' => true,     
+        'samesite' => 'Lax',    
     ]);
     session_start();
 }
 
-/** Return the session's CSRF token, creating it if needed. */
 function csrf_token(): string
 {
     start_secure_session();
@@ -30,14 +28,12 @@ function csrf_token(): string
     return $_SESSION['csrf_token'];
 }
 
-/** Hidden input to embed in forms. */
 function csrf_field(): string
 {
     return '<input type="hidden" name="csrf_token" value="'
         . htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8') . '">';
 }
 
-/** Constant-time check of a submitted token. */
 function csrf_verify(?string $token): bool
 {
     start_secure_session();
@@ -46,7 +42,6 @@ function csrf_verify(?string $token): bool
         && hash_equals($_SESSION['csrf_token'], $token);
 }
 
-/** Reject the request with 403 unless the POST carries a valid token. */
 function csrf_require(): void
 {
     if (!csrf_verify($_POST['csrf_token'] ?? null)) {
