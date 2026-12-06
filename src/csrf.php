@@ -1,10 +1,6 @@
 <?php
 declare(strict_types=1);
 
-/**
- * ITCS333 A6 starter — implement CSRF token helpers.
- * A token is stored in the session and required on state-changing POSTs.
- */
 
 function csrf_token(): string
 {
