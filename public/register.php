@@ -2,7 +2,7 @@
 declare(strict_types=1);
 require __DIR__ . '/../src/csrf.php';
 require __DIR__ . '/../src/users.php';
-start_secure_session();
+start_secure_session(); 
 
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
