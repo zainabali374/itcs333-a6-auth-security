@@ -1,5 +1,5 @@
 <?php
-declare(strict_types=1);
+declare(strict_types=1); 
 require __DIR__ . '/../src/csrf.php';
 start_secure_session();
 
