@@ -1,13 +1,8 @@
 <?php
 declare(strict_types=1);
 
-
 function csrf_token(): string
 {
-    if (session_status() !== PHP_SESSION_ACTIVE) {
-        session_start();
-    }
-
     if (!isset($_SESSION['csrf_token'])) {
         $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
     }
@@ -17,16 +12,7 @@ function csrf_token(): string
 
 function csrf_validate(?string $token): bool
 {
-    if (session_status() !== PHP_SESSION_ACTIVE) {
-        session_start();
-    }
-
-    if (
-        !isset($_SESSION['csrf_token']) ||
-        $token === null
-    ) {
-        return false;
-    }
-
-    return hash_equals($_SESSION['csrf_token'], $token);
+    return isset($_SESSION['csrf_token'])
+        && is_string($token)
+        && hash_equals($_SESSION['csrf_token'], $token);
 }
